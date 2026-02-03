@@ -85,8 +85,8 @@ socket.on("init", (data) => {
 });
 
 // someone joined
-socket.on("userJoined", ({ id, user }) => {
-  experienceState.users[id] = user;
+socket.on("userJoined", (data) => {
+  experienceState.users[data.id] = data.user;
 });
 
 // someone left
@@ -95,10 +95,11 @@ socket.on("userLeft", (id) => {
 });
 
 // someone moved
-socket.on("userMoved", ({ id, x, y }) => {
+socket.on("userMoved", (data) => {
+  let id = data.id;
   if (experienceState.users[id]) {
-    experienceState.users[id].x = x;
-    experienceState.users[id].y = y;
+    experienceState.users[id].x = data.x;
+    experienceState.users[id].y = data.y;
   }
 });
 
